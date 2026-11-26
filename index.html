@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iki // Rahmat Rizki Aditia - Retro Pixel Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Retro Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Pixel Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            100: '#FAF6EE',
+                            200: '#F4EBD0',
+                            300: '#E6D7AD',
+                            400: '#D5C390',
+                        },
+                        vintage: {
+                            dark: '#1C2826',
+                            forest: '#2D4A3E',
+                            olive: '#4B6B56',
+                            sage: '#8BA888',
+                            gold: '#D4A359',
+                            rust: '#B85B45',
+                            charcoal: '#121A17',
+                        }
+                    },
+                    fontFamily: {
+                        pixel: ['"Press Start 2P"', 'monospace'],
+                        vt: ['"VT323"', 'monospace'],
+                        silkscreen: ['"Silkscreen"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling and Pixel Cursor */
+        * {
+            image-rendering: pixelated;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="%231C2826" d="M0,0 L0,12 L4,8 L7,14 L9,13 L6,7 L11,7 Z"/><path fill="%23F4EBD0" d="M1,2 L1,10 L3.5,7.5 L6,12.5 L7,12 L4.5,7 L8,7 Z"/></svg>'), auto !important;
+        }
+
+        body {
+            background-color: #F4EBD0;
+            color: #1C2826;
+            font-family: 'VT323', monospace;
+            background-image: 
+                radial-gradient(#8BA888 1px, transparent 1px),
+                radial-gradient(#8BA888 1px, #F4EBD0 1px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+
+        /* Scanlines Effect Overlay */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            background: linear-gradient(
+                rgba(18, 26, 23, 0) 50%, 
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 4px;
+            opacity: 0.6;
+        }
+
+        /* 8-bit Box Border Shadows */
+        .pixel-box {
+            background-color: #F4EBD0;
+            border: 4px solid #1C2826;
+            box-shadow: 
+                4px 4px 0px 0px #1C2826,
+                8px 8px 0px 0px rgba(45, 74, 62, 0.4);
+            position: relative;
+        }
+
+        .pixel-box-dark {
+            background-color: #1C2826;
+            color: #F4EBD0;
+            border: 4px solid #2D4A3E;
+            box-shadow: 
+                4px 4px 0px 0px #121A17,
+                8px 8px 0px 0px rgba(212, 163, 89, 0.3);
+        }
+
+        .pixel-btn {
+            background-color: #4B6B56;
+            color: #FAF6EE;
+            border: 3px solid #1C2826;
+            box-shadow: 3px 3px 0px 0px #1C2826;
+            transition: all 0.08s ease;
+            user-select: none;
+        }
+
+        .pixel-btn:hover {
+            background-color: #2D4A3E;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px 0px #1C2826;
+        }
+
+        .pixel-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px #1C2826;
+        }
+
+        .pixel-btn-gold {
+            background-color: #D4A359;
+            color: #1C2826;
+        }
+
+        .pixel-btn-gold:hover {
+            background-color: #B85B45;
+            color: #FAF6EE;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EBD0;
+            border-left: 3px solid #1C2826;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4B6B56;
+            border: 2px solid #1C2826;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2D4A3E;
+        }
+
+        /* Retro Animations */
+        @keyframes pixelFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-pixel-float {
+            animation: pixelFloat 2.5s infinite steps(4);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .animate-blink {
+            animation: blink 1s infinite steps(1);
+        }
+
+        /* Cursor Follower Trail Sparkle */
+        .cursor-sparkle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: #D4A359;
+            border: 1px solid #1C2826;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease-out, opacity 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-vintage-gold selection:text-vintage-dark">
+
+    <div id="scanlines" class="scanlines"></div>
+
+    <!-- Retro Audio & Sound Controller Bar -->
+    <header class="sticky top-0 z-50 bg-vintage-dark text-cream-200 border-b-4 border-vintage-charcoal px-4 py-2">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Logo / Player Info -->
+            <a href="#hero" class="flex items-center space-x-3 group" onclick="playChiptune('select')">
+                <div class="w-8 h-8 bg-vintage-olive border-2 border-cream-200 flex items-center justify-center font-pixel text-xs text-cream-100 group-hover:bg-vintage-gold transition-colors">
+                    IKI
+                </div>
+                <div class="font-pixel text-xs sm:text-sm tracking-wider text-cream-200">
+                    RAHMAT RIZKI ADITIA <span class="text-vintage-gold animate-blink font-vt text-lg">[FRESH GRADUATE]</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-1 font-silkscreen text-xs">
+                <a href="#about" onclick="playChiptune('blip')" class="px-3 py-1 text-cream-300 hover:text-vintage-gold hover:bg-vintage-forest border border-transparent hover:border-cream-300 transition-all">ABOUT</a>
+                <a href="#projects" onclick="playChiptune('blip')" class="px-3 py-1 text-cream-300 hover:text-vintage-gold hover:bg-vintage-forest border border-transparent hover:border-cream-300 transition-all">PROJECTS</a>
+                <a href="#skills" onclick="playChiptune('blip')" class="px-3 py-1 text-cream-300 hover:text-vintage-gold hover:bg-vintage-forest border border-transparent hover:border-cream-300 transition-all">INVENTORY</a>
+                <a href="#experience" onclick="playChiptune('blip')" class="px-3 py-1 text-cream-300 hover:text-vintage-gold hover:bg-vintage-forest border border-transparent hover:border-cream-300 transition-all">QUEST LOG</a>
+                <a href="#contact" onclick="playChiptune('blip')" class="px-3 py-1 text-cream-300 hover:text-vintage-gold hover:bg-vintage-forest border border-transparent hover:border-cream-300 transition-all">CONTACT</a>
+            </nav>
+
+            <!-- Retro Controls (Sound & Scanline Toggle) -->
+            <div class="flex items-center space-x-2">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="pixel-btn px-2 py-1 text-xs font-pixel flex items-center gap-1.5" title="Toggle 8-bit Audio">
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-vintage-gold"></i>
+                    <span id="soundLabel" class="hidden sm:inline">SFX: ON</span>
+                </button>
+                <button onclick="toggleScanlines()" class="pixel-btn px-2 py-1 text-xs font-pixel flex items-center gap-1.5" title="Toggle CRT Lines">
+                    <i class="fa-solid fa-tv"></i>
+                    <span class="hidden sm:inline">CRT</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-16">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="pt-4">
+            <div class="pixel-box p-6 sm:p-10 relative overflow-hidden bg-cream-100">
+                <!-- Background Retro Decor -->
+                <div class="absolute top-2 right-3 font-pixel text-[10px] text-vintage-sage uppercase tracking-widest opacity-60">
+                    STAGE 01 // PRESS START
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Left: Pixel Avatar & Game Card -->
+                    <div class="md:col-span-5 flex flex-col items-center">
+                        <div class="pixel-box-dark p-4 w-full max-w-xs text-center space-y-3 relative group">
+                            <!-- Animated Pixel Avatar Box -->
+                            <div class="w-36 h-36 mx-auto bg-vintage-forest border-4 border-cream-200 flex items-center justify-center relative overflow-hidden">
+                                <img src="img/profile-pixel.png" alt="Rizki Pixel Profile" class="w-full h-full object-cover animate-pixel-float">
+                                <div class="absolute bottom-1 right-1 bg-vintage-rust text-cream-100 text-[9px] font-pixel px-1.5 py-0.5">
+                                    GRADUATE
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <h3 class="font-pixel text-sm text-vintage-gold">RAHMAT RIZKI ADITIA</h3>
+                                <p class="font-vt text-xl text-cream-300">"<span class="text-vintage-gold font-bold underline decoration-dashed">Fresh Graduate</span> RPL / PPLG"</p>
+                            </div>
+
+                            <!-- Class Badge -->
+                            <div class="inline-block bg-vintage-olive text-cream-100 font-silkscreen text-xs px-3 py-1 border border-cream-200">
+                                CLASS: FULLSTACK DEV & UI/UX
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Dialogue Box / Intro -->
+                    <div class="md:col-span-7 space-y-6">
+                        <div class="pixel-box p-4 sm:p-6 bg-cream-200 border-4 border-vintage-dark">
+                            <div class="font-pixel text-xs text-vintage-rust mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-comment-dots text-sm animate-bounce"></i>
+                                <span>SYSTEM DIALOGUE:</span>
+                            </div>
+                            <h1 class="font-vt text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wide leading-tight text-vintage-dark">
+                                Halo! Saya Rizki Aditia, Fresh Graduate RPL SMK Wikrama 1 Garut.
+                            </h1>
+                            <p class="font-vt text-xl text-vintage-forest mt-3 leading-relaxed">
+                                Terbiasa membangun aplikasi dari awal — mulai dari desain UI/UX (Figma) sampai koneksi database (Laravel, PHP, MySQL). Siap berkontribusi secara profesional untuk posisi Junior Web Developer atau UI/UX Designer!
+                            </p>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <a href="#projects" onclick="playChiptune('coin')" class="pixel-btn pixel-btn-gold font-pixel text-xs px-5 py-3.5 flex items-center gap-2">
+                                <i class="fa-solid fa-gamepad"></i>
+                                <span>START PROJECTS</span>
+                            </a>
+                            <a href="#contact" onclick="playChiptune('select')" class="pixel-btn font-pixel text-xs px-5 py-3.5 flex items-center gap-2">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>SEND MESSAGE</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME SECTION -->
+        <section id="about" class="space-y-6">
+            <div class="flex items-center space-x-3 border-b-4 border-vintage-dark pb-2">
+                <span class="font-pixel text-sm text-vintage-rust">01.</span>
+                <h2 class="font-pixel text-lg sm:text-xl text-vintage-dark">ABOUT ME & STATS</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Bio Card -->
+                <div class="pixel-box p-6 space-y-4 bg-cream-100">
+                    <h3 class="font-silkscreen text-lg text-vintage-forest flex items-center gap-2">
+                        <i class="fa-solid fa-user-gear"></i> PLAYER PROFILE
+                    </h3>
+                    <p class="font-vt text-xl leading-relaxed text-vintage-dark">
+                        Paling nyaman kerja di lingkungan web (Laravel), tapi tidak alergi belajar hal baru kalau proyeknya menarik. Memiliki pengalaman kepemimpinan UI/UX dan pengerjaan proyek rilisan web internal.
+                    </p>
+                    <div class="border-t-2 border-dashed border-vintage-olive pt-4 space-y-2 font-vt text-lg">
+                        <div class="flex justify-between">
+                            <span class="text-vintage-forest">Full Name:</span>
+                            <span class="font-bold text-vintage-dark">Rahmat Rizki Aditia</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-vintage-forest">Status:</span>
+                            <span class="font-bold text-vintage-dark">Fresh Graduate (SMK Wikrama 1 Garut)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-vintage-forest">Speciality:</span>
+                            <span class="font-bold text-vintage-dark">Laravel, PHP, Web Dev & UI/UX</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-vintage-forest">Location:</span>
+                            <span class="font-bold text-vintage-dark">Garut, Indonesia 🇮🇩</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RPG Stat Bars -->
+                <div class="pixel-box-dark p-6 space-y-5">
+                    <h3 class="font-silkscreen text-lg text-vintage-gold flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple"></i> CHARACTER ATTRIBUTES
+                    </h3>
+
+                    <!-- HP: Web & Backend (PHP/Laravel) -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-pixel text-xs text-cream-200">
+                            <span>HP (Laravel & PHP Web)</span>
+                            <span class="text-vintage-gold">92/100</span>
+                        </div>
+                        <div class="w-full h-4 bg-vintage-charcoal border-2 border-cream-200 p-0.5">
+                            <div class="h-full bg-vintage-rust" style="width: 92%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- EXP: Frontend & UI/UX Design -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-pixel text-xs text-cream-200">
+                            <span>EXP (UI/UX Figma & Tailwind)</span>
+                            <span class="text-vintage-gold">88/100</span>
+                        </div>
+                        <div class="w-full h-4 bg-vintage-charcoal border-2 border-cream-200 p-0.5">
+                            <div class="h-full bg-vintage-gold" style="width: 88%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- MP: Database & REST API -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-pixel text-xs text-cream-200">
+                            <span>MP (MySQL & REST API)</span>
+                            <span class="text-vintage-gold">85/100</span>
+                        </div>
+                        <div class="w-full h-4 bg-vintage-charcoal border-2 border-cream-200 p-0.5">
+                            <div class="h-full bg-vintage-sage" style="width: 85%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- STA: Cross Platform / Flutter -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between font-pixel text-xs text-cream-200">
+                            <span>STA (Flutter & Mobile)</span>
+                            <span class="text-vintage-gold">75/100</span>
+                        </div>
+                        <div class="w-full h-4 bg-vintage-charcoal border-2 border-cream-200 p-0.5">
+                            <div class="h-full bg-vintage-olive" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="space-y-6">
+            <div class="flex items-center space-x-3 border-b-4 border-vintage-dark pb-2">
+                <span class="font-pixel text-sm text-vintage-rust">02.</span>
+                <h2 class="font-pixel text-lg sm:text-xl text-vintage-dark">FEATURED PROJECTS</h2>
+            </div>
+
+            <!-- Project Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Project 1: E-Course Learning -->
+                <div class="pixel-box p-5 bg-cream-100 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="bg-vintage-dark text-vintage-gold font-pixel text-[10px] p-2 border-2 border-vintage-forest flex justify-between items-center">
+                            <span>CARTRIDGE #01</span>
+                            <i class="fa-solid fa-graduation-cap text-sm"></i>
+                        </div>
+                        <div class="h-36 bg-vintage-forest border-2 border-vintage-dark flex items-center justify-center p-4 relative overflow-hidden">
+                            <i class="fa-solid fa-laptop-code text-5xl text-cream-200 opacity-80"></i>
+                            <span class="absolute bottom-2 right-2 bg-vintage-gold text-vintage-dark font-silkscreen text-[10px] px-2 py-0.5">PKL PROJECT</span>
+                        </div>
+                        <h3 class="font-silkscreen text-lg text-vintage-dark">Website E-Course Learning</h3>
+                        <p class="font-vt text-lg text-vintage-forest leading-snug">
+                            Platform kursus online berbasis web dengan fitur manajemen materi, pendaftaran peserta, dan transaksi e-course.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-2">
+                        <div class="flex flex-wrap gap-1 font-pixel text-[9px]">
+                            <span class="bg-vintage-sage/30 text-vintage-dark px-2 py-1 border border-vintage-dark">Laravel</span>
+                            <span class="bg-vintage-sage/30 text-vintage-dark px-2 py-1 border border-vintage-dark">Tailwind CSS</span>
+                            <span class="bg-vintage-sage/30 text-vintage-dark px-2 py-1 border border-vintage-dark">MySQL</span>
+                        </div>
+                        <button onclick="openModal('Website E-Course Learning (PKL 2025)', 'Platform kursus online berbasis web yang dikembangkan saat PKL. Fitur utama mencakup manajemen materi, pendaftaran peserta, dan sistem pembelian e-course secara terstruktur.', 'Laravel Framework, Tailwind CSS, MySQL Database, MVC Pattern')" class="w-full pixel-btn text-xs font-pixel py-2.5 text-center block">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Sistem Penilaian Sekolah -->
+                <div class="pixel-box p-5 bg-cream-100 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="bg-vintage-dark text-vintage-gold font-pixel text-[10px] p-2 border-2 border-vintage-forest flex justify-between items-center">
+                            <span>CARTRIDGE #02</span>
+                            <i class="fa-solid fa-file-signature text-sm"></i>
+                        </div>
+                        <div class="h-36 bg-vintage-olive border-2 border-vintage-dark flex items-center justify-center p-4 relative overflow-hidden">
+                            <i class="fa-solid fa-chart-line text-5xl text-cream-200 opacity-80"></i>
+                            <span class="absolute bottom-2 right-2 bg-vintage-rust text-cream-100 font-silkscreen text-[10px] px-2 py-0.5">SCHOOL APP</span>
+                        </div>
+                        <h3 class="font-silkscreen text-lg text-vintage-dark">Sistem Penilaian Sekolah</h3>
+                        <p class="font-vt text-lg text-vintage-forest leading-snug">
+                            Sistem input dan rekap nilai siswa dilengkapi kalkulasi otomatis, pencarian data, serta laporan per semester.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-2">
+                        <div class="flex flex-wrap gap-1 font-pixel text-[9px]">
+                            <span class="bg-vintage-sage/30 text-vintage-dark px-2 py-1 border border-vintage-dark">PHP Native</span>
+                            <span class="bg-vintage-sage/30 text-vintage-dark px-2 py-1 border border-vintage-dark">MySQL</span>
+                            <span class="bg-vintage-sage/30 text-vintage-dark px-2 py-1 border border-vintage-dark">Bootstrap</span>
+                        </div>
+                        <button onclick="openModal('Sistem Penilaian Sekolah (2024)', 'Menangani seluruh proses pembuatan dari alur database, backend logika kalkulasi nilai, hingga antarmuka untuk peran guru dan admin sekolah.', 'PHP, MySQL, HTML5, CSS3, JavaScript')" class="w-full pixel-btn text-xs font-pixel py-2.5 text-center block">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3: Website Perpustakaan Digital -->
+                <div class="pixel-box p-5 bg-cream-100 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition-transform">
+                    <div class="space-y-3">
+                        <div class="bg-vintage-dark text-vintage-gold font-pixel text-[10px] p-2 border-2 border-vintage-forest flex justify-between items-center">
+                            <span>CARTRIDGE #03</span>
+                            <i class="fa-solid fa-book text-sm"></i>
+                        </div>
+                        <div class="h-36 bg-vintage-rust border-2 border-vintage-dark flex items-center justify-center p-4 relative overflow-hidden">
+                            <i class="fa-solid fa-book-open text-5xl text-cream-200 opacity-80"></i>
+                            <span class="absolute bottom-2 right-2 bg-vintage-dark text-vintage-gold font-silkscreen text-[10px] px-2 py-0.5">SCHOOL PROJECT</span>
+                        </div>
+                        <h3 class="font-silkscreen text-lg text-vintage-dark">Perpustakaan Digital</h3>
+                        <p class="font-vt text-lg text-vintage-forest leading-snug">
+                            Portal koleksi buku digital agar siswa dapat menelusuri katalog dan memverifikasi status peminjaman secara mandiri.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-2">
+                        <div class="flex flex-wrap gap-1 font-pixel text-[9px]">
+                            <span class="bg-vintage-sage/30 text-vintage-dark px-2 py-1 border border-vintage-dark">HTML/CSS</span>
+                            <span class="bg-vintage-sage/30 text-vintage-dark px-2 py-1 border border-vintage-dark">JavaScript</span>
+                        </div>
+                        <button onclick="openModal('Website Perpustakaan Digital (2026)', 'Portal perpustakaan berbasis web tempat siswa dapat menelusuri katalog buku dan cek peminjaman secara realtime.', 'Frontend UI, HTML5, Tailwind CSS, JavaScript')" class="w-full pixel-btn text-xs font-pixel py-2.5 text-center block">
+                            VIEW DETAILS
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS / INVENTORY SECTION -->
+        <section id="skills" class="space-y-6">
+            <div class="flex items-center space-x-3 border-b-4 border-vintage-dark pb-2">
+                <span class="font-pixel text-sm text-vintage-rust">03.</span>
+                <h2 class="font-pixel text-lg sm:text-xl text-vintage-dark">EQUIPMENT & INVENTORY</h2>
+            </div>
+
+            <div class="pixel-box-dark p-6 space-y-6">
+                <div class="flex justify-between items-center border-b-2 border-vintage-forest pb-3">
+                    <span class="font-silkscreen text-sm text-vintage-gold">INVENTORY SLOTS (TECH STACK)</span>
+                    <span class="font-pixel text-xs text-cream-300">WEIGHT: 16/20</span>
+                </div>
+
+                <!-- Grid Slots -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    
+                    <div class="bg-vintage-forest border-2 border-cream-200 p-3 text-center space-y-2 hover:border-vintage-gold transition-colors group cursor-pointer" onclick="playChiptune('coin')">
+                        <i class="fa-brands fa-laravel text-3xl text-red-500 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-pixel text-[10px] text-cream-200">LARAVEL</div>
+                        <div class="font-vt text-xs text-vintage-sage">MAIN FRAMEWORK</div>
+                    </div>
+
+                    <div class="bg-vintage-forest border-2 border-cream-200 p-3 text-center space-y-2 hover:border-vintage-gold transition-colors group cursor-pointer" onclick="playChiptune('coin')">
+                        <i class="fa-brands fa-php text-3xl text-indigo-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-pixel text-[10px] text-cream-200">PHP</div>
+                        <div class="font-vt text-xs text-vintage-sage">EQUIPPED</div>
+                    </div>
+
+                    <div class="bg-vintage-forest border-2 border-cream-200 p-3 text-center space-y-2 hover:border-vintage-gold transition-colors group cursor-pointer" onclick="playChiptune('coin')">
+                        <i class="fa-brands fa-figma text-3xl text-purple-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-pixel text-[10px] text-cream-200">FIGMA</div>
+                        <div class="font-vt text-xs text-vintage-sage">UI/UX TOOL</div>
+                    </div>
+
+                    <div class="bg-vintage-forest border-2 border-cream-200 p-3 text-center space-y-2 hover:border-vintage-gold transition-colors group cursor-pointer" onclick="playChiptune('coin')">
+                        <i class="fa-database fa-solid text-3xl text-blue-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-pixel text-[10px] text-cream-200">MYSQL</div>
+                        <div class="font-vt text-xs text-vintage-sage">DATABASE</div>
+                    </div>
+
+                    <div class="bg-vintage-forest border-2 border-cream-200 p-3 text-center space-y-2 hover:border-vintage-gold transition-colors group cursor-pointer" onclick="playChiptune('coin')">
+                        <i class="fa-brands fa-js text-3xl text-yellow-400 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-pixel text-[10px] text-cream-200">JAVASCRIPT</div>
+                        <div class="font-vt text-xs text-vintage-sage">EQUIPPED</div>
+                    </div>
+
+                    <div class="bg-vintage-forest border-2 border-cream-200 p-3 text-center space-y-2 hover:border-vintage-gold transition-colors group cursor-pointer" onclick="playChiptune('coin')">
+                        <i class="fa-brands fa-git-alt text-3xl text-orange-500 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-pixel text-[10px] text-cream-200">GIT</div>
+                        <div class="font-vt text-xs text-vintage-sage">TOOL</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE / QUEST LOG SECTION -->
+        <section id="experience" class="space-y-6">
+            <div class="flex items-center space-x-3 border-b-4 border-vintage-dark pb-2">
+                <span class="font-pixel text-sm text-vintage-rust">04.</span>
+                <h2 class="font-pixel text-lg sm:text-xl text-vintage-dark">QUEST LOG (EXPERIENCE)</h2>
+            </div>
+
+            <div class="pixel-box p-6 bg-cream-100 space-y-6">
+                <div class="space-y-6">
+                    <!-- Experience 1 -->
+                    <div class="border-l-4 border-vintage-rust pl-4 space-y-1">
+                        <div class="flex justify-between items-center font-silkscreen text-sm text-vintage-dark">
+                            <span>Ketua UI/UX — Proyek GapaiAsa</span>
+                            <span class="text-xs text-vintage-rust font-pixel">2024 – 2026
+                            </span>
+                        </div>
+                        <p class="font-vt text-lg text-vintage-forest">
+                            Memimpin tim desain antarmuka dari tahap riset pengguna, alur pengguna (user flow), wireframe, hingga prototipe interaktif di Figma dan berkoordinasi langsung dengan developer.
+                        </p>
+                    </div>
+
+                    <!-- Experience 2 -->
+                    <div class="border-l-4 border-vintage-gold pl-4 space-y-1">
+                        <div class="flex justify-between items-center font-silkscreen text-sm text-vintage-dark">
+                            <span>Praktik Kerja Lapangan (PKL) — Front-End Dev</span>
+                            <span class="text-xs text-vintage-gold font-pixel">2025</span>
+                        </div>
+                        <p class="font-vt text-lg text-vintage-forest">
+                            Merancang desain UI/UX produk digital internal dan mengonversinya langsung menjadi kode antarmuka menggunakan Framework Laravel dan Tailwind CSS.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="space-y-6">
+            <div class="flex items-center space-x-3 border-b-4 border-vintage-dark pb-2">
+                <span class="font-pixel text-sm text-vintage-rust">05.</span>
+                <h2 class="font-pixel text-lg sm:text-xl text-vintage-dark">SEND MESSAGE / CONTACT</h2>
+            </div>
+
+            <div class="pixel-box p-6 sm:p-8 bg-cream-100 space-y-6">
+                <!-- Info Kontak Langsung -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-cream-200 p-4 border-2 border-vintage-dark font-vt text-xl">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-envelope text-vintage-rust mr-2"></i>
+                        <span><strong>Email:</strong> rizkirich221@gmail.com</span>
+                    </div>
+                    <div>
+                        <a href="https://wa.me/62895394706090" target="_blank" rel="noopener noreferrer" onclick="playChiptune('coin')" class="pixel-btn px-3 py-1 text-xs font-pixel inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-cream-100">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
+                            <span>CHAT WHATSAPP (0895-3947-06090)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formspree Contact Form -->
+                <form id="contactForm" action="https://formspree.io/f/xrpbbaoy" method="POST" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label for="name" class="font-pixel text-xs text-vintage-dark">YOUR NAME:</label>
+                            <input type="text" id="name" name="name" required placeholder="Player Name" class="w-full p-3 font-vt text-xl bg-cream-200 border-2 border-vintage-dark focus:outline-none focus:border-vintage-rust">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="email" class="font-pixel text-xs text-vintage-dark">YOUR EMAIL:</label>
+                            <input type="email" id="email" name="email" required placeholder="player@domain.com" class="w-full p-3 font-vt text-xl bg-cream-200 border-2 border-vintage-dark focus:outline-none focus:border-vintage-rust">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label for="message" class="font-pixel text-xs text-vintage-dark">MESSAGE / QUEST DETAILS:</label>
+                        <textarea id="message" name="message" rows="4" required placeholder="Ketikan pesan atau tawaran kerja/project di sini..." class="w-full p-3 font-vt text-xl bg-cream-200 border-2 border-vintage-dark focus:outline-none focus:border-vintage-rust resize-none"></textarea>
+                    </div>
+
+                    <div id="formAlert" class="hidden font-pixel text-xs p-3 border-2 border-vintage-dark"></div>
+
+                    <button type="submit" id="submitBtn" class="pixel-btn pixel-btn-gold font-pixel text-xs px-6 py-3.5 w-full flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>SEND MESSAGE TO RIZKI</span>
+                    </button>
+                </form>
+
+                <!-- Social Pixel Buttons -->
+                <div class="border-t-2 border-dashed border-vintage-olive pt-6">
+                    <div class="font-pixel text-xs text-vintage-forest mb-3 text-center">CONNECT ON SOCIAL MEDIA & MESSENGER:</div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="https://wa.me/62895394706090" target="_blank" rel="noopener noreferrer" onclick="playChiptune('coin')" class="pixel-btn px-4 py-2 text-xs font-pixel flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-cream-100">
+                            <i class="fa-brands fa-whatsapp text-green-400"></i> WHATSAPP
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" onclick="playChiptune('select')" class="pixel-btn px-4 py-2 text-xs font-pixel flex items-center gap-2">
+                            <i class="fa-brands fa-instagram text-pink-500"></i> INSTAGRAM
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" onclick="playChiptune('select')" class="pixel-btn px-4 py-2 text-xs font-pixel flex items-center gap-2">
+                            <i class="fa-brands fa-tiktok text-cyan-400"></i> TIKTOK
+                        </a>
+                        <button onclick="copyDiscordUsername('ikicurlyhair')" class="pixel-btn px-4 py-2 text-xs font-pixel flex items-center gap-2">
+                            <i class="fa-brands fa-discord text-indigo-400"></i> DISCORD
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="retroModal" class="fixed inset-0 bg-vintage-dark/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="pixel-box p-6 max-w-md w-full bg-cream-100 space-y-4">
+            <div class="flex justify-between items-center border-b-2 border-vintage-dark pb-2">
+                <h3 id="modalTitle" class="font-silkscreen text-lg text-vintage-dark"></h3>
+                <button onclick="closeModal()" class="font-pixel text-xs text-vintage-rust hover:underline">X</button>
+            </div>
+            <p id="modalDesc" class="font-vt text-xl text-vintage-forest leading-relaxed"></p>
+            <div class="bg-vintage-dark p-2 text-vintage-gold font-pixel text-[10px]" id="modalTech"></div>
+            <button onclick="closeModal()" class="pixel-btn w-full font-pixel text-xs py-2">CLOSE WINDOW</button>
+        </div>
+    </div>
+
+    <footer class="bg-vintage-dark text-cream-300 font-vt text-lg py-6 border-t-4 border-vintage-charcoal mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+            <div>
+                &copy; 2026 Rahmat Rizki Aditia. Fresh Graduate SMK Wikrama 1 Garut (PPLG).
+            </div>
+            <div class="font-pixel text-[10px] text-vintage-gold">
+                GAME OVER
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ============================================================
+           1. 8-BIT SOUND SYNTHESIZER (Web Audio API)
+           ============================================================ */
+        let soundEnabled = true;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playChiptune(type) {
+            if (!soundEnabled) return;
+            initAudio();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'blip') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.05);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } else if (type === 'select') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.setValueAtTime(600, now + 0.08);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            } else if (type === 'coin') {
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(987.77, now);
+                osc.frequency.setValueAtTime(1318.51, now + 0.08);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-vintage-gold';
+                label.innerText = 'SFX: ON';
+                playChiptune('coin');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-vintage-rust';
+                label.innerText = 'SFX: OFF';
+            }
+        }
+
+        function toggleScanlines() {
+            const scanlines = document.getElementById('scanlines');
+            scanlines.classList.toggle('hidden');
+            playChiptune('blip');
+        }
+
+        let lastSparkleTime = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastSparkleTime > 60) {
+                lastSparkleTime = now;
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'cursor-sparkle';
+            sparkle.style.left = (x + (Math.random() * 12 - 6)) + 'px';
+            sparkle.style.top = (y + (Math.random() * 12 - 6)) + 'px';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.style.transform = 'scale(0) rotate(45deg)';
+                sparkle.style.opacity = '0';
+            }, 50);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 350);
+        }
+
+        function openModal(title, desc, tech) {
+            playChiptune('select');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modalTech').innerText = 'STACK: ' + tech;
+            document.getElementById('retroModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            playChiptune('blip');
+            document.getElementById('retroModal').classList.add('hidden');
+        }
+
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            playChiptune('blip');
+
+            const form = e.target;
+            const alert = document.getElementById('formAlert');
+            const submitBtn = document.getElementById('submitBtn');
+            const data = new FormData(form);
+
+            submitBtn.disabled = true;
+            alert.className = "font-pixel text-xs p-3 border-2 border-vintage-dark bg-vintage-olive text-cream-100";
+            alert.classList.remove('hidden');
+            alert.innerText = 'SENDING QUEST DATA...';
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    playChiptune('coin');
+                    alert.className = "font-pixel text-xs p-3 border-2 border-vintage-dark bg-vintage-forest text-cream-100";
+                    alert.innerText = 'QUEST RECEIVED! Rizki akan membalas pesanmu secepatnya.';
+                    form.reset();
+                } else {
+                    const result = await response.json();
+                    alert.className = "font-pixel text-xs p-3 border-2 border-vintage-dark bg-vintage-rust text-cream-100";
+                    if (Object.hasOwn(result, 'errors')) {
+                        alert.innerText = 'QUEST FAILED: ' + result["errors"].map(error => error["message"]).join(", ");
+                    } else {
+                        alert.innerText = 'QUEST FAILED! Gagal mengirim pesan ke Formspree.';
+                    }
+                }
+            } catch (error) {
+                alert.className = "font-pixel text-xs p-3 border-2 border-vintage-dark bg-vintage-rust text-cream-100";
+                alert.innerText = 'QUEST FAILED! Terjadi kesalahan koneksi jaringan.';
+            } finally {
+                submitBtn.disabled = false;
+                setTimeout(() => {
+                    alert.classList.add('hidden');
+                }, 6000);
+            }
+        }
+
+        function copyDiscordUsername(username) {
+            playChiptune('coin');
+            const alert = document.getElementById('formAlert');
+            navigator.clipboard.writeText(username).then(() => {
+                alert.className = "font-pixel text-xs p-3 border-2 border-vintage-dark bg-vintage-forest text-cream-100";
+                alert.classList.remove('hidden');
+                alert.innerText = 'DISCORD USERNAME COPIED: ' + username;
+                setTimeout(() => {
+                    alert.classList.add('hidden');
+                }, 4000);
+            }).catch(err => {
+                alert('Discord username: ' + username);
+            });
+        }
+    </script>
+</body>
+</html>
